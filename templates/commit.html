@@ -44,7 +44,7 @@
             <strong>jump to</strong>
             {{ range .diff }}
             <ul>
-            <li><a href="#{{ .Name.New }}">{{ .Name.New }}</a></li>
+            <li><a class="file-path" href="#{{ .Name.New }}">{{ .Name.New }}</a></li>
             </ul>
             {{ end }}
           </div>
@@ -67,13 +67,13 @@
             <span class="diff-type">M</span>
             {{ end }}
           {{ if .Name.Old }}
-          <a href="/{{ $repo }}/blob/{{ $parent }}/{{ .Name.Old }}">{{ .Name.Old }}</a>
+          <a class="file-path" href="/{{ $repo }}/blob/{{ $parent }}/{{ .Name.Old }}">{{ .Name.Old }}</a>
           {{ if .Name.New }}
             &#8594; 
-            <a href="/{{ $repo }}/blob/{{ $this }}/{{ .Name.New }}">{{ .Name.New }}</a>
+            <a class="file-path" href="/{{ $repo }}/blob/{{ $this }}/{{ .Name.New }}">{{ .Name.New }}</a>
           {{ end }}
           {{ else }}
-          <a href="/{{ $repo }}/blob/{{ $this }}/{{ .Name.New }}">{{ .Name.New }}</a>
+          <a class="file-path" href="/{{ $repo }}/blob/{{ $this }}/{{ .Name.New }}">{{ .Name.New }}</a>
           {{- end -}}
           {{ if .IsBinary }}
           <p>Not showing binary file.</p>

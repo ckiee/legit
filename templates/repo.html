@@ -9,6 +9,11 @@
     {{ template "nav" . }}
     <main>
       {{ $repo := .name }}
+      {{- if .readme }}
+      <article class="readme">
+        {{- .readme -}}
+      </article>
+      {{- end -}}
       <div class="log">
         {{ range .commits }}
         <div>
@@ -21,11 +26,6 @@
         </div>
         {{ end }}
       </div>
-{{- if .readme }}
-      <article class="readme">
-        {{- .readme -}}
-      </article>
-{{- end -}}
 
       <div class="clone-url">
       <strong>clone</strong>

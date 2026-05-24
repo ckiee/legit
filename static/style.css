@@ -1,12 +1,13 @@
+/* hi there */
 :root {
   --white: #fff;
-  --light: #f4f4f4;
-  --cyan: #509c93;
-  --light-gray: #eee;
-  --medium-gray: #ddd;
-  --gray: #6a6a6a;
-  --dark: #444;
-  --darker: #222;
+  --light: #fef1f7;
+  --secondary: #7ac365;
+  --light-gray: #f6f7f7;
+  --medium-gray: #c1cec6;
+  --gray: #3b4a42;
+  --dark: #2c3530;
+  --darker: #0a0d0b;
 
   --sans-font: -apple-system, BlinkMacSystemFont, "Inter", "Roboto", "Segoe UI", sans-serif;
   --display-font: -apple-system, BlinkMacSystemFont, "Inter", "Roboto", "Segoe UI", sans-serif;
@@ -16,13 +17,13 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark light;
-    --light: #181818;
-    --cyan: #76c7c0;
-    --light-gray: #333;
-    --medium-gray: #444;
-    --gray: #aaa;
-    --dark: #ddd;
-    --darker: #f4f4f4;
+    --light: #56011d;
+    --secondary: #5fb846;
+    --light-gray: #2c3530;
+    --medium-gray: #465b50;
+    --gray: #c1cec6;
+    --dark: #e0e7e3;
+    --darker: #f6f7f7;
     --white: #000;
   }
 }
@@ -32,6 +33,7 @@ html {
   -webkit-text-size-adjust: none;
   font-family: var(--sans-font);
   font-weight: 380;
+  font-size-adjust: ex-height 0.51;
 }
 
 pre {
@@ -121,9 +123,13 @@ a:hover {
 .index {
   padding-top: 2em;
   display: grid;
-  grid-template-columns: 6em 1fr minmax(0, 7em);
+  grid-template-columns: 10em 1fr minmax(0, 7em);
   grid-row-gap: 0.5em;
   min-width: 0;
+  & .index-name a {
+    display: inline-block;
+    min-width: 2ch;
+  }
 }
 
 .clone-url {
@@ -154,7 +160,7 @@ a:hover {
   grid-template-columns: 20rem minmax(0, 1fr);
   grid-row-gap: 0.8em;
   grid-column-gap: 8rem;
-  margin-bottom: 2em;
+  margin-top: 2em;
   padding-bottom: 1em;
   border-bottom: 1.5px solid var(--medium-gray);
 }
@@ -165,6 +171,7 @@ a:hover {
 
 .mode, .size {
   font-family: var(--mono-font);
+  text-wrap: nowrap;
 }
 .size {
   text-align: right;
@@ -294,7 +301,12 @@ a:hover {
 }
 
 .diff-type {
+  font-family: var(--mono-font);
   color: var(--gray);
+}
+
+.file-path {
+  font-family: var(--mono-font);
 }
 
 .commit-info {
@@ -326,7 +338,4 @@ a:hover {
     padding-bottom: 1.5rem;
   }
 
-  pre {
-    font-size: 0.8rem;
-  }
 }
